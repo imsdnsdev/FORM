@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+Payload/** -text
+Payload/Forma.app/Forma binary
+*.mp4 binary
+*.png binary
+*.woff2 binary

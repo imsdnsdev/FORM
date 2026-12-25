@@ -1,0 +1,198 @@
+{
+  "plan": [
+    {
+      "id": 1,
+      "day": 1,
+      "name": "Спина и трицепс",
+      "cover": 1,
+      "items": [
+        {
+          "id": "lat-pulldown-with-pronated-grip",
+          "sets": 3,
+          "min": 6,
+          "max": 10
+        },
+        {
+          "id": "cable-close-grip-seated-row",
+          "sets": 3,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "id": "dumbbell-row",
+          "sets": 2,
+          "min": 10,
+          "max": 12
+        },
+        {
+          "id": "tricep-pushdown-with-rope",
+          "sets": 3,
+          "min": 10,
+          "max": 15
+        },
+        {
+          "id": "overhead-cable-triceps-extension",
+          "sets": 2,
+          "min": 10,
+          "max": 15
+        },
+        {
+          "id": "cable-crunch",
+          "sets": 3,
+          "min": 12,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "day": 4,
+      "name": "Грудь и бицепс",
+      "cover": 0,
+      "items": [
+        {
+          "id": "incline-bench-press",
+          "sets": 3,
+          "min": 6,
+          "max": 10
+        },
+        {
+          "id": "hammer-chest",
+          "sets": 3,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "id": "machine-chest-fly",
+          "sets": 3,
+          "min": 12,
+          "max": 15
+        },
+        {
+          "id": "barbell-preacher-curl",
+          "sets": 3,
+          "min": 10,
+          "max": 12
+        },
+        {
+          "id": "reverse-barbell-curl",
+          "sets": 3,
+          "min": 12,
+          "max": 15
+        },
+        {
+          "id": "weighted-crunch",
+          "sets": 2,
+          "min": 12,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "day": 6,
+      "name": "Ноги и плечи",
+      "cover": 2,
+      "items": [
+        {
+          "id": "squat",
+          "sets": 3,
+          "min": 6,
+          "max": 10
+        },
+        {
+          "id": "romanian-deadlift",
+          "sets": 3,
+          "min": 8,
+          "max": 10
+        },
+        {
+          "id": "leg-press",
+          "sets": 2,
+          "min": 10,
+          "max": 12
+        },
+        {
+          "id": "seated-leg-curl",
+          "sets": 2,
+          "min": 10,
+          "max": 15
+        },
+        {
+          "id": "seated-dumbbell-shoulder-press",
+          "sets": 3,
+          "min": 8,
+          "max": 12
+        },
+        {
+          "id": "dumbbell-lateral-raise",
+          "sets": 2,
+          "min": 12,
+          "max": 15
+        },
+        {
+          "id": "reverse-machine-fly",
+          "sets": 2,
+          "min": 12,
+          "max": 15
+        },
+        {
+          "id": "standing-calf-raise",
+          "sets": 2,
+          "min": 12,
+          "max": 15
+        },
+        {
+          "id": "crunch",
+          "sets": 2,
+          "min": 12,
+          "max": 20
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "name": "День старой версии",
+      "started": 1798233200415,
+      "ended": 1798233590415,
+      "planId": 2,
+      "scheduled": "2026-12-26",
+      "ex": [
+        {
+          "id": "incline-bench-press",
+          "rows": [
+            {
+              "weight": "42.5",
+              "reps": "7",
+              "done": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "active": null,
+  "iosVersion": 1,
+  "coachVersion": 2,
+  "body": {
+    "height": null,
+    "points": [
+      {
+        "date": "2026-12-26",
+        "kg": 78
+      }
+    ]
+  },
+  "likes": {},
+  "autoWeight": true,
+  "increments": {},
+  "restRules": {
+    "incline-bench-press": 180
+  },
+  "rest": 90,
+  "moves": {},
+  "machines": {},
+  "copies": [],
+  "lightWeek": null
+}

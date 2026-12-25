@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; img-src 'self' file: data:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; worker-src 'none'; font-src 'self' file: data:; media-src 'self' file: blob:; object-src 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forma">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Forma — Дневник тренировок</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gym.css">
+<script defer src="exercises.js"></script>
+<script defer src="coach.js"></script>
+<script defer src="assets/anatomy.js"></script>
+<script defer src="gym.js"></script>
+<link rel="stylesheet" href="mobile.css">
+<script defer src="strength.js"></script>
+<script defer src="phone.js"></script>
+<link rel="stylesheet" href="four.css">
+<script defer src="four.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="topbar"><button class="wordmark" data-act="home" aria-label="На главную"><img src="assets/mark.svg" alt="">FORMA</button><button class="offline" data-act="offlineInfo" id="offline">Офлайн</button></div><aside>
+<button class="brand" data-act="home" aria-label="Forma — Мой план"><img src="assets/mark.svg" alt="">FORMA</button>
+<nav id="nav" aria-label="Разделы"></nav>
+<div id="weekly"></div>
+<button class="nav settings" data-act="settings"></button>
+</aside>
+<main id="main"></main>
+<dialog id="dialog"></dialog>
+<div id="toast" role="status"></div>
+</body></html>

@@ -1,4 +1,12 @@
-# Forma для Windows
+# Forma
+
+Офлайн-дневник тренировок для iPhone и Windows.
+
+- **[iPhone 4.1](README-iOS.md)** · устройство проекта, OpenSpec, тесты и сборка. [Установка и перенос данных](README.txt).
+- **Windows** · открой `Forma.cmd` или `index.html`. Инструкция ниже.
+- **[Как предложить изменение](CONTRIBUTING.md)** · рабочие ветки и Pull Request в `master`.
+
+## Forma для Windows
 
 Двойной щелчок по index.html открывает дневник. Forma.cmd запускает его через Edge. Все файлы приложения должны находиться в одной папке. Установка и интернет не нужны.
 

@@ -1,0 +1,268 @@
+'use strict';
+
+const incline='incline-bench-press', dbIncline='dumbbell-incline-press', hammer='hammer-chest', weighted='weighted-crunch';
+const liftUnit=id=>id===hammer?'кг на сторону':catalog[id].gear.startsWith('Гантел')?'кг за гантель':id===weighted?'кг на груди':catalog[id].gear==='Штанга'?'кг с грифом':'кг';
+const asKg=n=>Number(n).toLocaleString('ru',{maximumFractionDigits:3});
+const dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&key(new Date(d+'T12:00'))===d;
+function upgrade(data){
+ if(!data.coachVersion){
+  const pos=data.plan.findIndex(p=>p.id===2);
+  if(pos>=0&&JSON.stringify(data.plan[pos])===JSON.stringify(oldThursday))data.plan[pos]=structuredClone(chestTemplate);
+ }
+ if(!data.iosVersion){
+  data.plan=data.plan.map(p=>{const before=previousSplit.find(t=>t.id===p.id);return JSON.stringify(p)===JSON.stringify(before)?structuredClone(initialPlan.find(t=>t.id===p.id)):p});
+ }
+ data.iosVersion=1;data.coachVersion=2;
+ data.body??={height:null,points:[]};
+ data.likes??={};
+ data.autoWeight??=true;
+ data.increments??={};
+ if(!Array.isArray(data.body.points)||!data.body.points.every(p=>dateOK(p.date)&&Number.isFinite(p.kg)&&p.kg>0&&p.kg<1000)
+ ||!(data.body.height===null||Number.isFinite(data.body.height)&&data.body.height>0&&data.body.height<=300)
+ ||![data.likes,data.increments].every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).every(id=>Object.hasOwn(catalog,id)))
+ ||!Object.values(data.likes).every(x=>x===1||x===-1)||!Object.values(data.increments).every(n=>Number.isFinite(n)&&n>=.25&&n<=20)
+ ||typeof data.autoWeight!=='boolean')throw Error('Повреждены данные профиля');
+ data.body.points.sort((a,b)=>a.date.localeCompare(b.date));
+ return scheduleInit(fourInit(gymInit(data)));
+}
+function advice(x,i){
+ const r=loadFor(x);
+ const limit=[incline,dbIncline,hammer].includes(x.id)&&db.active.plan.id===2;
+ return `<div class="advice"><div class="row"><strong>${r.label}</strong><button class="link" data-act="step" data-x="${i}">Шаг ${asKg(stepFor(x.id))} кг</button></div><small>${r.why}</small>
+ ${limit?'<small>Оставляй запас на чистые повторы. Для жима штанги нужна страховка.</small>':''}
+ ${r.kg!==null||r.weights?.some(w=>w!=null)?`<button class="link" data-act="take" data-x="${i}">Вставить в оставшиеся подходы</button>`:`<button class="link" data-act="calibrate" data-x="${i}">Подобрать по пробному подходу</button>`}</div>`;
+}
+function effortPicker(x,i){
+ return `<label class="effort">Последний подход<select data-effort="${i}" aria-label="Запас повторов">${[['','Без оценки'],['easy','Ещё 2+ повтора'],['ok','Ещё 1 повтор'],['limit','Технический отказ'],['hard','Слишком тяжело']].map(([v,t])=>`<option value="${v}" ${x.effort===v?'selected':''}>${t}</option>`).join('')}</select></label>`;
+}
+function takeWeight(i,kg){
+ if(kg===null||!Number.isFinite(kg)||kg<0)return;
+ const rows=db.active.ex[i].rows.filter(r=>!r.done&&!r.drop);
+ if(!rows.length)return notify('Все подходы уже отмечены');
+ if(rows.some(r=>r.weight&&number(r.weight)!==kg)&&!confirm('Заменить веса в ещё не выполненных подходах?'))return;
+ rows.forEach(r=>r.weight=String(kg));persist();dlg.close();render();
+}
+function calibrate(i){
+ const item=db.active.plan.items[i];
+ modal(`<h2>Пробный подход</h2><p>${catalog[item.id].name} · ${target(item)}</p><p>После разминки попробуй небольшой вес. Остановись с запасом примерно в два повтора. При боли прекрати упражнение.</p>
+ <div class="formrow"><label>${liftUnit(item.id)}<input id="trialKg" inputmode="decimal" placeholder="Вес"></label><label>Чистых повторов<input id="trialReps" inputmode="numeric" placeholder="Повторы"></label></div>
+ <button class="primary" data-act="trial" data-x="${i}">Рассчитать</button><div id="trialResult"></div>`);
+}
+function trial(i){
+ const item=db.active.plan.items[i],w=number($('#trialKg').value),n=number($('#trialReps').value);
+ if(!(w>0&&w<9000&&n>0&&n<100&&Number.isInteger(n)&&/^\d{1,4}([.,]\d{1,3})?$/.test($('#trialKg').value)))return notify('Укажи вес больше нуля и целое число повторов');
+ const step=stepFor(item.id);
+ const kg=n<item.min?+(w-step).toFixed(3):w;
+ $('#trialResult').innerHTML=kg<=0||n<item.min-2?'<p>Слишком тяжело для этого диапазона. Уменьши нагрузку и повтори пробу после отдыха.</p>':`<p>Пробный ориентир — ${asKg(kg)} ${liftUnit(item.id)}. ${kg<w?'Пока не достигнута нижняя граница. Проверь более лёгкий вес.':'Оставь вес и проверь весь диапазон без разгона.'}</p><button class="outline" data-act="useTrial" data-x="${i}" data-kg="${kg}">Подставить ${asKg(kg)} кг</button>`;
+}
+function changeStep(i){
+ const x=db.active.plan.items[i];
+ modal(`<h2>Шаг веса</h2><p>${catalog[x.id].name} · ${liftUnit(x.id)}</p><label>Минимальная прибавка, кг<input id="stepKg" inputmode="decimal" value="${stepFor(x.id)}"></label><p>Изменит расчёт для этого упражнения. Записанные веса сохранятся.</p><button class="primary" data-act="storeStep" data-x="${i}">Сохранить</button>`);
+}
+
+
+const localDate=d=>new Date(d+'T12:00').toLocaleDateString('ru',{day:'numeric',month:'short',year:'numeric'});
+function bodyCurve(points){
+ if(!points.length)return `<div class="blankchart">${icon('progress',40)}<p>Внеси первое взвешивание. После второго появится линия изменения веса.</p></div>`;
+ const time=p=>Date.parse(p.date),first=time(points[0]),last=time(points.at(-1)),weights=points.map(p=>p.kg);
+ const lo=Math.floor((Math.min(...weights)-.25)*2)/2,range=Math.max(.5,Math.ceil((Math.max(...weights)+.25-lo)/2)/2),hi=lo+range*4;
+ const x=p=>points.length===1?334:60+560*(time(p)-first)/(last-first);
+ const y=p=>25+(hi-p.kg)*166/(hi-lo);
+ const line=points.map(p=>x(p)+','+y(p)).join(' ');
+ return `<svg class="bodygraph" viewBox="0 0 655 240" role="img" aria-label="График массы тела в килограммах">
+ <defs><linearGradient id="tint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c0fa52" stop-opacity=".24"/><stop offset="1" stop-color="#c0fa52" stop-opacity="0"/></linearGradient></defs>
+ ${[0,1,2,3,4].map(t=>`<path d="M56 ${25+t*41.5}h576" stroke="#393a40" stroke-dasharray="4 5"/><text x="0" y="${30+t*41.5}">${asKg(+(hi-(hi-lo)*t/4).toFixed(2))}</text>`).join('')}
+ ${points.length>1?`<polygon points="60,192 ${line} 620,192" fill="url(#tint)"/><polyline fill="none" stroke="#c0fa52" stroke-width="3" points="${line}"/>`:''}
+ ${points.map(p=>`<circle cx="${x(p)}" cy="${y(p)}" r="5" stroke="#17181a" stroke-width="2" fill="#c0fa52"><title>${localDate(p.date)} · ${asKg(p.kg)} кг</title></circle>`).join('')}
+ <text x="55" y="222">${localDate(points[0].date)}</text>${points.length>1?`<text x="625" y="222" text-anchor="end">${localDate(points.at(-1).date)}</text>`:''}</svg>`;
+}
+function profile(){
+ const {height,points}=db.body,latest=points.at(-1);
+ const delta=points.length>1?+(latest.kg-points[0].kg).toFixed(2):null;
+ return `<header><h1>Мой профиль</h1><div class="actions">${btn("settings","settings","Настройки")}<button class="outline" data-act="measure">${icon('plus',17)} Новый замер</button></div></header>
+ <div class="bodyStats">${[['Рост',height?asKg(height)+' см':'—'],['Вес тела',latest?asKg(latest.kg)+' кг':'—'],['С первого замера',delta===null?'—':(delta>0?'+':'')+asKg(delta)+' кг']].map(([label,n])=>`<div class="panel"><small>${label}</small><h2>${n}</h2></div>`).join('')}</div>
+ <section class="panel"><div class="row"><h3>Динамика веса</h3><button class="link" data-act="height">Изменить рост</button></div>${bodyCurve(points)}
+ ${points.length?`<details><summary>Все замеры · ${points.length}</summary>${points.slice().reverse().map(p=>`<div class="record"><span>${localDate(p.date)}</span><b>${asKg(p.kg)} кг</b><button class="link" data-act="measure" data-x="${p.date}">Править</button></div>`).join('')}</details>`:''}</section>
+ <section class="panel"><h3>Рабочие веса</h3><p>Рост и масса тела нужны для графика. Рекомендации зависят от упражнения, повторов и запаса сил в последних подходах.</p>
+ <label class="switch"><input id="autoWeight" type="checkbox" ${db.autoWeight?'checked':''}>Подставлять рекомендации при старте</label>
+ <p>Для нового упражнения введи вес первого подхода вручную или выбери «Подобрать по пробному подходу». После сохранения тренировки появятся персональные подсказки.</p></section>`;
+}
+function measure(date,onlyHeight=false){
+ const p=db.body.points.find(p=>p.date===date);
+ modal(`<h2>${onlyHeight?'Рост':p?'Изменить замер':'Новый замер'}</h2>
+ <div class="measure">${onlyHeight?'':`<label>Дата<input type="date" id="measuredAt" max="${key(new Date())}" value="${p?.date||key(new Date())}" ${p?'disabled':''}></label><label>Вес тела, кг<input id="mass" inputmode="decimal" placeholder="Например, 78,5" value="${p?.kg??''}"></label>`}
+ <label>Рост, см<input id="tall" inputmode="decimal" placeholder="Необязательно" value="${db.body.height??''}"></label></div>
+ <div class="actions"><button class="primary" data-act="saveMeasure" data-x="${p?.date||''}">Сохранить</button>${p?`<button class="link" data-act="removeMeasure" data-x="${p.date}">Удалить замер</button>`:''}</div>`);
+}
+function saveMeasure(original){
+ const height=$('#tall').value.trim(),h=number(height);
+ if(height&&!(h>0&&h<=300))return notify('Проверь рост в сантиметрах');
+ if($('#mass')){
+  const kg=number($('#mass').value),date=$('#measuredAt').value;
+  if(!dateOK(date)||date>key(new Date())||!(kg>0&&kg<1000))return notify('Проверь вес и дату. Будущая дата не подходит.');
+  const point=db.body.points.find(p=>p.date===date);
+  if(point&&!original&&!confirm('Заменить замер за эту дату?'))return;
+  if(point)point.kg=kg;else db.body.points.push({date,kg});
+  db.body.points.sort((a,b)=>a.date.localeCompare(b.date));
+ }
+ db.body.height=h||null;persist();go('profile');
+}
+
+
+const families=[
+ ['bench-press',incline,dbIncline,'machine-chest-press',hammer],
+ ['machine-chest-fly'],
+ ['cable-close-grip-seated-row','dumbbell-row'],
+ ['lat-pulldown-with-pronated-grip','straight-arm-lat-pulldown'],
+ ['tricep-pushdown-with-rope','overhead-cable-triceps-extension'],
+ ['squat','leg-press','leg-extension'],
+ ['romanian-deadlift','seated-leg-curl'],
+ ['seated-dumbbell-shoulder-press','machine-shoulder-press'],
+ ['dumbbell-lateral-raise','reverse-machine-fly'],
+ ['barbell-curl','hammer-curl','barbell-preacher-curl','reverse-barbell-curl'],
+ ['crunch',weighted,'cable-crunch','hanging-knee-raise']
+];
+const family=id=>families.findIndex(group=>group.includes(id));
+const compound=id=>[0,2,3,5,6,7].includes(family(id))&&!['straight-arm-lat-pulldown','leg-extension','seated-leg-curl'].includes(id);
+let coachId=2,focusMode='mixed',duration='normal',proposal;
+function trainingSamples(){
+ const samples=[];
+ for(const [id,value] of Object.entries(db.likes))samples.push({id,value,weight:4});
+ for(const l of db.logs.slice(0,30))for(const e of l.ex){
+  const success=e.effort==='hard'?-1:e.effort==='limit'?0:e.rows.length>=2?1:.25;
+  samples.push({id:e.id,value:success,weight:1});
+ }
+ return samples;
+}
+// Взвешенные k ближайших соседей по упражнению, группе мышц, паттерну и оборудованию.
+function affinity(id,samples){
+ const a=catalog[id];
+ const near=samples.map(s=>{
+  const b=catalog[s.id];
+  const distance=(s.id!==id?1:0)+(a.group!==b.group?4:0)+(family(id)!==family(s.id)?2:0)+(a.gear!==b.gear?1:0)+(compound(id)!==compound(s.id)?1:0);
+  return {...s,distance,w:s.weight/(1+distance)**2};
+ }).sort((a,b)=>a.distance-b.distance).slice(0,7);
+ return near.reduce((sum,n)=>sum+n.w*n.value,0)/(1+near.reduce((sum,n)=>sum+n.w,0));
+}
+function propose(){
+ const p=planById(coachId),samples=trainingSamples(),items=[];
+ const slots=p.items.map((x,i)=>({x,i}));
+ const keep=duration==='short'?slots.filter(({x,i})=>catalog[x.id].group==='Пресс'||i===p.items.findIndex(e=>catalog[e.id].group===catalog[x.id].group)||i===1):slots;
+ for(const {x} of keep){
+  const candidates=Object.values(catalog).filter(e=>e.group===catalog[x.id].group&&!items.some(n=>n.id===e.id)&&db.likes[e.id]!==-1);
+  function score(e){
+   const f=family(e.id);
+   return 3*affinity(e.id,samples)+(e.id===x.id?.65:0)+(f===family(x.id)?1.5:0)
+   +(focusMode==='strength'&&compound(e.id)?.95:0)+(focusMode==='variety'&&p.items.some(z=>z.id===e.id)?-2.4:0)
+   -(items.some(n=>family(n.id)===f)?1.1:0)+(db.likes[e.id]===1?2:0);
+  }
+  const pick=candidates.sort((a,b)=>score(b)-score(a))[0];
+  if(!pick)continue;
+  const entry={...x,id:pick.id};
+  if(entry.id!==x.id){
+   const alt=initialPlan.flatMap(q=>q.items).find(z=>z.id===entry.id);
+   entry.min=alt?.min??(compound(entry.id)?8:10);
+   entry.max=alt?.max??(compound(entry.id)?12:15);
+  }
+  if(focusMode==='strength'&&compound(entry.id)){entry.min=6;entry.max=8}
+  if(duration==='short')entry.sets=Math.min(entry.sets,2);
+  items.push(entry);
+ }
+ proposal={...structuredClone(p),items};
+}
+function coach(){
+ if(!proposal||proposal.id!==coachId)propose();
+ const samples=trainingSamples();
+ const choices=(k,options)=>options.map(([v,t])=>`<option value="${v}" ${k===v?'selected':''}>${t}</option>`).join('');
+ return `<header><h1>ИИ-тренер</h1><button data-act="profile" class="outline">${icon('profile',17)}Профиль</button></header>
+ <section class="panel trainer">
+ <div class="eyebrow"><i></i>Локальный подбор</div><h2>План на тренировку</h2>
+ <p>${samples.length?'Подбор учитывает последние занятия и твои оценки.':'Сначала использую твой сплит. Отмечай любимые упражнения, чтобы уточнить подбор.'} Всё работает без интернета.</p>
+ <div class="formrow"><label>Тренировка<select id="coachDay">${choices(coachId,db.plan.map(x=>[x.id,planLabel(x)]))}</select></label>
+ <label>Акцент<select id="focusMode">${choices(focusMode,[['mixed','Сила и форма'],['strength','Сила'],['variety','Новые упражнения']])}</select></label>
+ <label>Объём<select id="duration">${choices(duration,[['normal','Полная'],['short','Короткая']])}</select></label></div>
+ <div class="actions"><button class="primary" data-act="propose">${icon('coach',18)}Подобрать упражнения</button><button class="link" data-act="preferences">Мои предпочтения</button></div></section>
+ <div class="row"><h2>${esc(proposal.name)}</h2><b>~${len(proposal)} мин</b></div>
+ <div class="list">${proposal.items.map((x,i)=>`<div class="recommend"><button class="link" data-act="tech" data-x="${x.id}">${icon('play',15)}<span>${catalog[x.id].name}<small>${catalog[x.id].group} · ${target(x)}${db.likes[x.id]===1?' · Любимое':''}</small></span></button><strong>${loadFor(x).label}</strong>${btn('swap','swap','Заменить упражнение',i)}</div>`).join('')||'<p>Все варианты исключены. Измени предпочтения.</p>'}</div>
+ ${proposal.items.length?'<button class="primary" data-act="usePlan">Применить к этому дню</button>':''}
+ <p>Замены коснутся плана на все недели после подтверждения. Журнал и начатое занятие сохранятся.</p>
+ <details class="panel"><summary>Как работает подбор</summary><p>Локальная модель ближайших соседей сравнивает упражнения по мышцам, движению и оборудованию. Она учится на оценках и результатах последних 30 занятий. При нехватке данных служит ориентиром текущая программа. Веса рассчитываются отдельно по правилам прогрессии. Облачная нейросеть не подключена.</p></details>`;
+}
+function preferences(){
+ modal(`<h2>Предпочтения</h2><p>Исключённые упражнения не попадут в подбор. В ручном плане они останутся.</p>${Object.values(catalog).map(e=>`<label class="pref">${e.name}<select data-like="${e.id}"><option value="0">Обычно</option><option value="1" ${db.likes[e.id]===1?'selected':''}>Любимое</option><option value="-1" ${db.likes[e.id]===-1?'selected':''}>Исключить</option></select></label>`).join('')}<button class="primary" data-act="close">Готово</button>`,true);
+}
+function swap(i){
+ const item=proposal.items[i];
+ const options=Object.values(catalog).filter(e=>e.group===catalog[item.id].group&&!proposal.items.some(x=>x.id===e.id)&&db.likes[e.id]!==-1);
+ modal(`<h2>Замена · ${catalog[item.id].group}</h2><p>Сохраним число подходов. Рабочий вес подберём отдельно.</p>${options.map(e=>`<button class="exercise" data-act="replace" data-x="${e.id}" data-i="${i}"><b>${e.name}</b></button>`).join('')||'<p>Других доступных вариантов для этой группы нет. Проверь предпочтения.</p>'}`);
+}
+function useCoach(){
+ if(!validPlan(proposal))return;
+ if(!confirm('Сохранить этот набор на все недели вместо текущего дня?'))return;
+ db.plan=db.plan.map(p=>p.id===coachId?structuredClone(proposal):p);
+ persist();go('home');notify('План обновлён');
+}
+function alternative(p,date){
+ if(db.active?.plan.id===p.id||p.id!==2||p.items.filter(x=>pressOption(x.id)).length!==1)return '';
+ const alt=p.items.some(x=>x.id===incline)?'гантели':'штангу';
+ return `<button class="link alternate" data-act="alt" data-x="${p.id}" data-date="${date}">${icon('swap',17)} Выбрать ${alt} для наклонного жима</button>`;
+}
+
+
+document.addEventListener('change',({target:t})=>{
+ if(t.dataset.effort!==undefined){db.active.ex[+t.dataset.effort].effort=t.value;persist()}
+ if(t.id==='autoWeight'){db.autoWeight=t.checked;persist()}
+ if(t.dataset.like){
+  if(t.value==='0')delete db.likes[t.dataset.like];else db.likes[t.dataset.like]=Number(t.value);
+  persist();propose();render();
+ }
+ if(t.id==='coachDay'||t.id==='focusMode'||t.id==='duration'){
+  coachId=+$('#coachDay').value;focusMode=$('#focusMode').value;duration=$('#duration').value;
+  propose();render();
+ }
+});
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('button[data-act]');if(!el)return;
+ const {act,x,date,i,kg}=el.dataset;
+ switch(act){
+ case 'measure':measure(x);break;
+ case 'height':measure(null,true);break;
+ case 'saveMeasure':saveMeasure(x);break;
+ case 'removeMeasure':if(confirm('Удалить замер за выбранный день?')){db.body.points=db.body.points.filter(p=>p.date!==x);persist();go('profile')}break;
+ case 'step':changeStep(+x);break;
+ case 'storeStep':{
+  const v=number($('#stepKg').value);
+  if(!/^\d{1,2}([.,]\d{1,3})?$/.test($('#stepKg').value)||v<.25||v>20)return notify('Допустимый шаг от 0,25 до 20 кг');
+  db.increments[db.active.ex[x].id]=v;persist();dlg.close();render();break;
+ }
+ case 'take':{
+   const r=loadFor(db.active.plan.items[x]);
+   if(!r.weights)takeWeight(+x,r.kg);
+   else if(confirm('Подставить рекомендации отдельно для оставшихся подходов?')){
+    db.active.ex[x].rows.filter(t=>!t.drop).forEach((t,n)=>{if(!t.done&&r.weights[n]!=null)t.weight=String(r.weights[n])});
+    persist();render();
+   }break;
+  }
+ case 'calibrate':calibrate(+x);break;
+ case 'trial':trial(+x);break;
+ case 'useTrial':takeWeight(+x,Number(kg));break;
+ case 'swap':swap(+x);break;
+ case 'replace':{
+  const a=proposal.items[i];a.id=x;
+  const alt=initialPlan.flatMap(q=>q.items).find(z=>z.id===x);
+  a.min=alt?.min??8;a.max=alt?.max??12;dlg.close();render();break;
+ }
+ case 'preferences':preferences();break;
+ case 'propose':propose();render();document.querySelector('.recommend')?.scrollIntoView({block:'center',behavior:'smooth'});break;
+ case 'usePlan':useCoach();break;
+ case 'alt':{
+  const p=planById(x),item=p.items.find(z=>pressOption(z.id));
+  item.id=item.id===incline?dbIncline:incline;persist();render();preview(x,date);break;
+ }
+ case 'template':{
+  if(confirm('Заменить тренировку груди и бицепса твоим исходным набором из шести упражнений?')){
+   db.plan=db.plan.map(p=>p.id===2?{...structuredClone(chestTemplate),day:p.day}:p);persist();go('home');
+  }break;
+ }
+ }
+});

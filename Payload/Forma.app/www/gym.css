@@ -1,0 +1,123 @@
+/* Forma · тренировка, аналитика и карта */
+:root{--surface:#222428;--hot:#ff795e;--amber:#f9c355}
+.nav{padding-block:12px}
+nav{gap:5px}
+.gymLaunch{background:#1b1c1fa8;min-height:48px}
+.lime,.gymTop b{color:var(--lime)}
+.splitView,.gymLayout{display:grid;grid-template-columns:1.28fr 1fr;gap:20px;align-items:start}
+.splitView>.panel,.gymLayout>.panel{margin:0;min-width:0}
+.splitView .visual{position:sticky;top:15px;background:radial-gradient(ellipse at 50% 40%,#282d30,#191b1d 75%);text-align:center}
+.visual .row svg,.answer b{color:var(--lime)}
+.figures,.keyline,.keyline span,.tools,.discs,.ask,.restBox,.gymTop,.knob>div,.setChips{display:flex;align-items:center}
+.figures{justify-content:center;margin:15px 0 8px}
+.anatomy{width:50%;max-height:min(56vh,590px);min-width:0}
+.never{--tone:#626971}.older{--tone:#81d998}.recent{--tone:var(--amber)}.fresh{--tone:var(--hot)}
+.anatomy g{fill:var(--tone);stroke:#14171a;stroke-width:2px;cursor:pointer;transition:filter .15s}
+.anatomy .joint{fill:#393d43;cursor:default}
+.anatomy .focused{fill:var(--tone);stroke:var(--lime);stroke-width:6px;filter:drop-shadow(0 0 12px #c0fa5244)}
+.anatomy g[data-region]:hover{filter:brightness(1.42);stroke:white;stroke-width:4}
+.keyline{justify-content:center;gap:14px;flex-wrap:wrap;font-size:12px;margin:12px auto}
+.keyline span{gap:6px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tone)}
+.visual>small{font-size:12px;line-height:1.55}
+.muscleData select,.ask input{width:100%;font-size:16px}
+.miniStats{margin:20px 0;padding-bottom:20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.miniStats small{margin-bottom:5px}
+.muscleData>.exercise,.queue .exercise,.answer .exercise,.panel>.exercise{padding:14px 0;font-size:14px}
+.muscleData>.exercise:hover,.panel>.exercise:hover{color:var(--lime);background:none}
+.muscleData>.exercise svg{color:var(--lime)}
+.muscleData>h3{margin:16px 0}
+.maplog{padding:12px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.medals,.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0}
+.medals .panel,.totals .panel{margin:0;padding:20px}
+.medals h3{margin:20px 0 5px}
+.medals .row{font-size:12px;color:var(--muted)}
+.medal{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#303137;color:#a8abb2}
+.medals article{display:flex;flex-direction:column;gap:4px}
+.medals article small{margin-bottom:12px}
+.medals article progress{margin-top:auto}
+.won .medal{background:var(--lime);color:#182110}
+.won .row b{color:var(--lime)}
+.won.panel{background:linear-gradient(135deg,#2c3422,#1b1c20);border-color:#546639}
+.totals h2{color:var(--lime);margin:7px 0;letter-spacing:-.03em}
+.month{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0;gap:6px;text-align:center}
+.month small{margin-bottom:7px}
+.month button{background:#242529;min-height:32px;border-radius:8px;font-size:13px}
+.month button:disabled{color:#999fa8;cursor:default}
+.month button.trained,.setChips .trained{background:#303b22;color:var(--lime);border:1px solid #769342}
+.month .trained:hover,.setChips .trained:hover{background:#4b5735}
+.barGroup{display:grid;grid-template-columns:70px 1fr 30px;align-items:center;gap:10px;font-size:13px;margin:19px 0 0}
+.barGroup b{text-align:right}
+progress{width:100%;height:7px;border:0;border-radius:6px;background:#35373b;overflow:hidden}
+progress::-webkit-progress-bar{background:#35373b}
+progress::-webkit-progress-value{background:var(--lime);border-radius:8px}
+progress::-moz-progress-bar{background:var(--lime)}
+.gymTop{margin-bottom:20px}
+.gymLayout{grid-template-columns:minmax(0,1.55fr) minmax(270px,1fr)}
+.gymMain h2,.answer h3{margin-top:14px}
+.goals{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;gap:12px;padding:14px 16px;background:#131416;border-radius:12px}
+.goals small{font-size:12px;margin:0 0 3px}
+.goals b{font-size:15px;overflow-wrap:anywhere}
+.goals>div:first-child b{color:var(--lime);font-size:18px}
+.goals>div:last-child{grid-column:1/-1}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 0}
+.knob{text-align:center;background:#23252a;border-radius:15px;padding:12px 10px 10px;min-width:0}
+.knob>div{justify-content:space-between;margin:9px 0 6px}
+.knob button{min-width:39px;height:44px;border:1px solid #494b51;border-radius:10px;font-size:21px}
+.knob button:hover{color:#151718;background:var(--lime)}
+.knob input{width:100%;font-size:clamp(20px,1.9vw,32px);font-weight:800;text-align:center;padding:5px 0;background:none;border:0}
+.knob small{font-size:12px}
+.primary.large{width:100%;margin-top:14px;min-height:54px;font-size:17px}
+.restBox{margin:15px 0;background:#131416;border:1px solid var(--line);border-radius:12px;padding:10px 14px;gap:10px;flex-wrap:wrap}
+.restBox.running{border-color:#667b42}
+.restBox strong{font-size:21px;font-variant-numeric:tabular-nums}
+.running strong{color:var(--lime)}
+.restBox>div{margin-right:auto}.restBox small{margin:0;font-size:11px}
+.restBox select{padding:7px;font-size:13px}
+.restBox button{font-size:13px;padding:6px;min-height:36px}
+.tools,.setChips,.discs{gap:12px;flex-wrap:wrap}
+.tools button{min-height:36px}
+.setChips{margin:12px 0;gap:7px}
+.setChips button,.discs label{background:#2b2c31;padding:8px 10px;font-size:13px;border-radius:8px}
+.discs{margin-bottom:20px;gap:8px}
+.discs input{accent-color:var(--lime)}
+.queue progress{margin:14px 0 18px}
+.queue .exercise{padding:16px 12px;gap:8px}
+.queue .picked{color:var(--lime);background:#303624;border-radius:9px}
+.queue>small{margin-top:20px}
+.ask{gap:10px}.ask button{white-space:nowrap}
+.answer{margin-top:16px}.answer p{font-size:14px;margin:10px 0}
+.answer .primary{margin-top:12px}
+.answer .exercise span{color:white}
+@media(min-width:761px) and (max-width:1260px){.medals{grid-template-columns:repeat(2,1fr)}.knobs{grid-template-columns:1fr}.splitView>.panel,.totals .panel,.gymLayout>.panel{padding:15px}.gymLayout{grid-template-columns:1.35fr 1fr}.queue .exercise{font-size:13px}.barGroup{margin-top:14px}.totals h2{font-size:21px}}
+@media(max-height:735px) and (min-width:761px){aside .brand{margin-bottom:15px}.nav{padding-block:9px}#weekly{padding:12px;margin-bottom:6px}}
+@media(max-width:760px){
+ aside{grid-template-columns:repeat(7,minmax(0,1fr));padding-inline:1px}
+ nav .nav{font-size:0;gap:3px;padding:6px 0}
+ nav .nav span{display:none}
+ nav .nav:after{font-size:10px;content:attr(aria-label)}
+ nav [data-act="home"]:after{content:"План"}
+ nav [data-act="coach"]:after{content:"Тренер"}
+ nav [data-act="map"]:after{content:"Карта"}
+ nav [data-act="library"]:after{content:"Каталог"}
+ nav [data-act="progress"]:after{content:"Итоги"}
+ .medals,.totals{grid-template-columns:1fr 1fr;gap:9px}
+ .medals .panel,.totals .panel{padding:14px}
+ .splitView,.gymLayout{grid-template-columns:100%;gap:14px}
+ .splitView .visual{position:static}.anatomy{max-height:37vh}.figures{margin:8px 0}
+ .keyline{gap:10px}.visual>small,.keyline{font-size:11px}
+ .hero .actions{gap:9px}.hero .gymLaunch{min-height:44px}
+ .hero .ghost{min-height:34px}.gymMain.panel{padding:14px}
+ .knob{padding:8px 4px}.knob button{min-width:30px;font-size:17px}
+ .knob input{font-size:18px}.knobs{gap:7px}
+ .restBox{padding:9px;gap:7px}.restBox button{font-size:12px}
+ .tools{gap:8px}.tools button,.gymTop button{font-size:12px}
+ .gymTop{gap:6px}.gymTop b{font-size:13px}
+ .gymTop .outline{padding-inline:7px}
+ .goals{padding:11px;gap:8px}.goals small{font-size:11px}
+ .ask{align-items:stretch;flex-direction:column}
+ .medal{width:33px;height:33px;flex:none}.medals .row{gap:5px;font-size:11px}
+ #practiceDay{max-width:49%;font-size:13px}
+ header .actions{justify-content:flex-end}
+ .gymLaunch{padding:0 10px}
+}
+@media(max-width:370px){nav .nav:after{font-size:9px}.knobs{grid-template-columns:1fr}.gymTop{flex-wrap:wrap}.totals h2{font-size:19px}.tools button{font-size:11px}}
