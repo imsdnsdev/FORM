@@ -1,0 +1,104 @@
+html{font-size:16px;-webkit-text-size-adjust:100%;background:#101113}
+body{font-size:1rem;-webkit-tap-highlight-color:transparent;overscroll-behavior-x:none}
+button,select{touch-action:manipulation}
+button,input,select{font-size:1rem}
+select{appearance:none;padding-right:2.1rem!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23ced2d9' stroke-width='2' d='m3 6 5 5 5-5'/%3E%3C/svg%3E");background-position:right .55rem center;background-repeat:no-repeat}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-left:var(--side);padding:calc(16px + env(safe-area-inset-top)) 4vw 0}
+.wordmark{font:italic 1000 23px/1 Arial,sans-serif;letter-spacing:-1.3px;gap:6px;-webkit-text-stroke:.6px}
+.wordmark img{width:30px}
+.offline{border:1px solid #41454a;padding:7px 12px;border-radius:20px;font-size:.81rem;color:#cfcfd0}
+.offline.ready{color:var(--lime);border-color:#3e502c;background:#222b1b}
+.offline.ready:before{content:'✓'}
+.feel{display:block;width:100%;text-align:left;background:#242629;border-radius:14px;padding:16px 18px;margin:10px 0;border:1px solid #404247}
+.feel:first-of-type:not(.closer),.feel[data-x=regular]{border-color:#83a746;background:#28301f;color:var(--lime)}
+.feel small{font-size:.875rem;line-height:1.55}
+.volumes .barGroup{grid-template-columns:75px 1fr 60px}
+.volumes>small:last-child{margin-top:16px}
+.moreNav{display:none}
+.nav[data-act=moreNav]{margin-top:auto}
+body:not(.training) main{padding-top:18px}
+dialog{max-width:96vw;max-height:calc(95dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.exercise b,.card h3,.gymMain h2,header h1{overflow-wrap:anywhere}
+@media(min-width:761px){.wordmark{display:none}.topbar{justify-content:flex-end}.topbar .offline{font-size:.88rem}}
+@media(max-width:760px){
+ :root{--side:0px}
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ main{padding:16px 16px calc(88px + env(safe-area-inset-bottom))}
+ .topbar{padding:calc(14px + env(safe-area-inset-top)) 17px 5px}
+ .training .topbar{display:none}
+ .training main{padding-top:calc(8px + env(safe-area-inset-top))}
+ aside{grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(5px + env(safe-area-inset-bottom));background:#17191bf7;backdrop-filter:blur(16px)}
+ nav .nav{gap:4px;padding-block:8px;min-height:54px}
+ nav .nav:after{font-size:.75rem}
+ nav .nav svg{width:22px;height:22px}
+ .primary,.outline,.ghost,.pills button,.link,.badge{font-size:.875rem;min-height:44px}
+ .badge{min-height:0;font-size:.81rem}
+ .primary,.hero .primary{font-size:1rem}
+ .hero .actions{gap:8px;margin-top:22px;width:100%}
+ .hero .primary{flex:1}
+ .hero .ghost{padding-inline:6px}
+ .hero h2{font-size:clamp(2rem,8vw,2.7rem);margin-block:12px 19px}
+ .hero{border-radius:20px;padding:23px 18px;background-position:65% center}
+ .hero:before{background:linear-gradient(90deg,#0c1012ed,#15181933 95%),linear-gradient(0deg,#0009,transparent)}
+ .hero .meta{gap:10px;font-size:.875rem}
+ .eyebrow{font-size:.75rem;letter-spacing:1px}
+ header{gap:8px;margin-bottom:16px}
+ h1,header h1{font-size:1.65rem;letter-spacing:-.04em}
+ .square,.week .square,.closer{width:40px;height:40px}
+ .desc .meta{font-size:.85rem}
+ .schedule{margin-top:22px;gap:4px}
+ .schedule h2{font-size:1.25rem}
+ .week{gap:7px;font-size:.86rem}
+ .cards .card{display:grid;grid-template-columns:32% auto;min-height:137px;align-items:stretch;gap:0}
+ .pic{height:100%;width:100%;aspect-ratio:auto}
+ .photo{width:auto;height:102%;inset:-1% auto auto 50%;transform:translateX(-50%);aspect-ratio:1.5}
+ .card:hover .photo{transform:translateX(-50%)}
+ .card .badge{position:absolute;width:max-content;top:10px;left:auto;right:12px;font-size:.75rem;padding:4px 7px;gap:5px}
+ .pic{position:static;clip-path:none;overflow:visible}
+ .pic .photo{left:16%;clip-path:inset(0 calc(50% - 14.2vw))}
+ .pic:after{width:32%;background:linear-gradient(90deg,transparent 55%,var(--panel))}
+ .card .desc{background:var(--panel);padding:40px 10px 12px}
+ .card .round{display:none}
+ .card .desc h3{max-width:100%;font-size:1.14rem}
+ .card .desc .meta{margin-top:8px;padding:0;border:none;gap:5px 12px;font-size:.8rem}
+ .card .meta span{gap:5px}
+ .card .meta svg{width:14px}
+ .card .abs{font-size:.84rem;margin-top:2px}
+ .gymTop{margin-bottom:8px;gap:5px;flex-wrap:wrap}
+ .gymTop button,.gymTop b{font-size:.875rem}
+ .gymMain h2{margin-top:6px;font-size:1.42rem}
+ .gymMain .link,.tools button,.restBox button,.advice .link{font-size:.875rem;min-height:42px}
+ .goals{margin:12px 0;gap:8px}
+ .goals small,.knob small,.restBox small,.bodyStats small,.keyline,.visual>small{font-size:.75rem}
+ .goals b{font-size:.94rem}
+ .knob button{min-width:36px;font-size:1.28rem}
+ .knob input{font-size:1.26rem}
+ .restBox,.gymMain .tools{justify-content:space-between}
+ .restBox .outline{padding-inline:8px}
+ .restBox select{padding:7px 9px;min-height:42px}
+ .restBox .link{width:100%;border-top:1px solid #36383d;min-height:36px}
+ .restBox:not(.running) [data-act="skipRest"]{display:none}
+ .setChips button,.discs label{min-height:40px;font-size:.875rem}
+ .panel{border-radius:17px}
+ .exercise,dialog .exercise,.exercise small,.exercise span:not(.round),dialog p,.guide p,.pills button,.recommend .link{font-size:.875rem}
+ .exercise b{min-width:0}
+ .editgrid{grid-template-columns:minmax(0,1fr) repeat(3,40px) 36px}
+ .editgrid b{font-size:.81rem;overflow-wrap:anywhere}
+ .editgrid button{width:34px}
+ .editgrid>div{display:grid}
+ input,select,.formrow input,.formrow select,.measure input,.effort select,#practiceDay,.pref select{font-size:16px}
+ .pills{gap:6px}
+ .pills button{padding-inline:12px}
+ .sticky{bottom:calc(63px + env(safe-area-inset-bottom))}
+ #toast.show{bottom:calc(83px + env(safe-area-inset-bottom))}
+ .bodyStats h2{font-size:1rem}
+ .queue .exercise{font-size:.94rem}
+ .link.alternate{margin-top:6px}
+ .training .gymLayout{display:block}
+ .training .queue{margin-top:14px}
+ dialog .actions{gap:8px}
+ .training .close{top:12px}
+}
+@media(max-width:370px){.knobs{grid-template-columns:repeat(2,minmax(0,1fr))}.knob input{font-size:1rem}.knob button{min-width:30px}.hero .primary{font-size:.91rem}h1,header h1{font-size:1.37rem}.card .desc .meta{flex-wrap:wrap}.card .desc h3{font-size:1rem}.gymTop .outline{font-size:.8rem}.gymTop b{font-size:.75rem}}
+@media(min-width:761px){.brand{font-size:27px}}
+@media(max-width:760px){.card .badge{right:auto;left:calc(32% + 10px)}.card .desc{padding-top:43px}.card .desc .meta{flex-wrap:wrap}.card .photo{clip-path:inset(0 calc(50% - 14.7vw))}.card .desc .meta{font-size:.813rem}.topbar{min-height:54px}.pills{gap:5px}.pills button{padding-inline:10px}}

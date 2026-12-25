@@ -1,0 +1,17 @@
+{
+  "name": "forma-ios",
+  "version": "4.1.0",
+  "private": true,
+  "engines": { "node": ">=22.20.0" },
+  "scripts": {
+    "spec": "openspec",
+    "spec:check": "openspec validate --all --strict",
+    "test": "node test.cjs && node regression.cjs",
+    "test:edge": "node test.cjs edge && node regression.cjs edge",
+    "package:ios": "node package.cjs"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.4.2",
+    "playwright-core": "1.66.1"
+  }
+}
