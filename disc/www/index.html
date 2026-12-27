@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#131518">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Forma">
+  <meta name="description" content="Тренировки, подходы и прогресс в зале. Журнал на твоём устройстве.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: capacitor:; img-src 'self' file: capacitor: data:; media-src 'self' file: capacitor: blob:; style-src 'self' file: capacitor: 'unsafe-inline'; font-src 'self' file: capacitor:; connect-src 'self' capacitor:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Forma · Дневник тренировок</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="preload" href="assets/plate.png" as="image">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="disc.css">
+  <link rel="stylesheet" href="gym.css">
+  <link rel="stylesheet" href="sections.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="assets/gsap.min.js"></script>
+  <script defer src="native.js"></script>
+  <script defer src="exercises.js"></script>
+  <script defer src="coach.js"></script>
+  <script defer src="gym.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="atlas.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="shell">
+    <main id="main" tabindex="-1"></main>
+    <div id="return"></div>
+    <nav id="dock" aria-label="Основные разделы"></nav>
+  </div>
+  <dialog id="dialog"></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Для дневника тренировок нужен JavaScript.</noscript>
+</body>
+</html>

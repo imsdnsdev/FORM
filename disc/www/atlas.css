@@ -1,0 +1,148 @@
+/* The two silhouettes share their baseline and magnification. */
+.atlasHead{display:grid;grid-template-columns:44px minmax(0,1fr) max-content;gap:12px;align-items:center;margin-bottom:16px}
+.atlasHead h1{font-size:clamp(23px,6.6vw,31px);text-wrap:balance}
+.atlasHead .outline{padding-inline:13px;font-size:14px}
+.atlasTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;isolation:isolate;padding:4px;border:1px solid #ffffff0f;border-radius:26px;background:#0e101464}
+.atlasTabs button{color:var(--sub);font-weight:550;font-size:14px}
+.atlasTabs [aria-pressed=true]{color:var(--lime);font-weight:650}
+.atlasTabs i{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border:1px solid #ffffff24;background:linear-gradient(165deg,#42474d,#272d31);border-radius:26px;box-shadow:0 2px 6px #0004,inset 0 1px 0 #ffffff20;transition:translate .34s cubic-bezier(.15,.83,.26,1);z-index:-1}
+.atlasTabs:has([data-x=front][aria-pressed=true]) i{translate:100% 0}
+.atlasTabs:has([data-x=back][aria-pressed=true]) i{translate:200% 0}
+body[data-page=map] main{--mapTop:clamp(10px,2.4dvh,21px);--returnSpace:0px;--mapGap:clamp(9px,1.8dvh,19px);padding-top:calc(var(--top) + var(--mapTop))}
+body[data-page=map]:has(.resume) main{--returnSpace:58px}
+.atlasOverview{
+ display:flex;flex-direction:column;
+ min-height:min(850px,calc(var(--h) - var(--top) - var(--mapTop) - var(--dock) - var(--dockB) - var(--returnSpace) - var(--mapGap)))
+}
+.zoneStage{display:flex;flex:1 0 auto;flex-direction:column;margin:15px -4px 0}
+.atlasField,.atlasFoot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;position:relative}
+.atlasField{isolation:isolate;flex:1 0 170px;height:170px;grid-template-rows:minmax(0,1fr);background:radial-gradient(ellipse at 50% 49%,#434a512e,transparent 71%);overflow:hidden}
+ .atlasField:before{content:"";position:absolute;z-index:-1;inset:7% calc(50% - 2.5px);background:repeating-linear-gradient(#a3adb855 0 1px, transparent 1px 12px);mask-image:linear-gradient(transparent,black 16%,black 85%,transparent)}
+.atlasField.magnified{grid-template-columns:100%;border-radius:25px;background:radial-gradient(ellipse at 50% 45%,#34404361,#181b1e69)}
+.atlasField.magnified:before{display:none}
+.anatomy{width:100%;height:100%;display:block;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
+.anatomy .joint{fill:#4c555f}
+.anatomy g[data-region],.anatomy .outOfFrame{outline:none;cursor:pointer;stroke:#14181b;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;transform-box:fill-box;transform-origin:center}
+.anatomy g[data-region] path{fill:var(--zone);pointer-events:visibleFill}
+.anatomy g[data-region].focused{stroke:#f3ffa7;stroke-width:3.9}
+.anatomy g[data-region].focused path{fill:var(--lime);filter:drop-shadow(0 0 6px #d6fa4355)}
+.anatomy g[data-region]:focus-visible path{stroke:#fff;stroke-width:5.5}
+.anatomy g[data-region][data-held]{filter:brightness(1.7)}
+.anatomy .outOfFrame{opacity:.13;cursor:default;fill:#49535d;pointer-events:none}
+.magnified g[data-region]{stroke-width:1.7}
+.magnified g[data-region].focused{stroke-width:2.8}
+.atlasFoot{margin-top:0}
+.atlasFoot button{font-size:14px;font-weight:550;color:#c5cacf;gap:7px;min-height:44px}
+.atlasFoot svg{color:#b4bdc4}
+.atlasFoot button[aria-pressed=true],.atlasFoot button[aria-pressed=true] svg{color:var(--lime)}
+.atlasFoot button[aria-pressed=true]{background:#d6fa4310}
+.fresh{--zone:#bfe641}.recent{--zone:#89a83b}.older{--zone:#627448}.never{--zone:#67717c}
+.keyline{display:flex;gap:6px;align-items:center;justify-content:space-between;margin:9px auto 14px;padding:0 2px}
+.keyline span{display:inline-flex;align-items:center;gap:5px;font-size:clamp(11px,3.15vw,13px);line-height:1.35;color:#c3cace;white-space:nowrap}
+.dot{flex:none;display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--zone)}
+.zoneAnnounce{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute}
+.muscleData.panel{background:linear-gradient(161deg,#33383df5,#1e2226e9 74%);border-color:#ffffff20;padding:12px 14px 14px;border-radius:27px;margin:0}
+.zoneControls{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.zoneName{display:grid;min-height:clamp(58px,calc(19px + 10.71vw),64px);justify-items:center;align-content:center;gap:4px}
+.zoneName small{font-size:12px;line-height:1.2;color:var(--lime);font-weight:560}
+.zoneName strong{font-size:clamp(17px,5.05vw,21px);line-height:1.06;letter-spacing:-.036em;font-weight:700;text-wrap:balance}
+
+.zoneCaption{font-size:14px;color:var(--sub);text-wrap:balance;margin:0 0 10px}
+.zoneStats{display:flex;justify-content:center;align-items:center;gap:10px;margin:5px 0 0;flex-wrap:wrap}
+.muscleData.panel{display:grid;grid-template-columns:minmax(0,1fr)}
+.zoneStats b{font-size:14px;display:inline-flex;align-items:center;gap:6px;font-weight:550;font-variant-numeric:tabular-nums}
+.zoneStats b+b{border-left:1px solid #ffffff24;padding-left:10px}
+.zoneStats .dot{width:7px;height:7px}
+
+.counts{display:flex;align-items:center;gap:10px;margin:11px 3px 1px;font-size:12.5px;color:var(--sub)}
+.counts b{font-size:14px;color:var(--text);margin-left:3px}
+.counts i{flex:1;height:5px;display:block;border-radius:4px;background:linear-gradient(90deg,var(--lime) 0 var(--pct),#6c777f var(--pct) 100%);transform-origin:left}
+.counts.noLoad i{background:#ffffff1a}
+.zoneMatches{margin-top:22px}
+.zoneMatches h2{font-size:20px;margin:22px 0 11px}
+.zoneMatches .row h2{margin:0}
+.zoneMatches .list{margin-top:5px}
+.zoneMatches .exercise{padding-inline:5px 8px}
+.zoneMatches .exercise:before{left:6px}
+.maplog{display:grid;gap:5px;font-size:15px;min-height:50px;margin-top:8px;padding:12px 0 0}
+.maplog+.maplog{border-top:1px solid #ffffff17}
+.maplog small{font-variant-numeric:tabular-nums}
+.atlasHelp.panel,.techMuscles.panel{padding-block:5px}
+.atlasHelp.panel p:last-child{margin-bottom:13px}
+.zoneMatches>.outline{width:100%;gap:10px}
+.totalZones{font-size:17px;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:-.01em;vertical-align:2px;margin-left:3px}
+#dialog[open]:has(#zoneIndex){display:flex;flex-direction:column;overflow:hidden;height:min(83dvh,780px)}
+#dialog:has(#zoneIndex)>:not(#zoneIndex){flex:none}
+.atlasFind{margin-bottom:8px}
+#zoneIndex{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;margin-inline:-5px;padding-inline:5px}
+#zoneIndex h3,.techMuscles h3{margin:19px 0 7px;font-size:14px;font-weight:630;letter-spacing:0;color:var(--sub)}
+.zoneChoice{display:flex;width:100%;align-items:center;gap:11px;text-align:left;justify-content:flex-start;padding:12px;border-radius:17px;font-size:15.5px}
+.zoneChoice:focus-visible{outline-offset:-3px}
+.zoneChoice small{display:block;font-size:12px;margin-top:4px}
+.zoneChoice span{flex:1}
+.zoneChoice[aria-pressed=true]{background:#d6fa4317;color:var(--lime)}
+.zoneChoice[aria-pressed=false]>svg{color:var(--muted)}
+.zoneChoice[aria-pressed=false]:hover{background:#ffffff09}
+.techMuscles>div{display:flex;gap:6px;flex-wrap:wrap}
+.techPair{justify-content:center}
+.miniBody{height:163px;fill:#636d76;stroke:#24282c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.miniBody .miniLit{fill:var(--lime)}
+.techMuscles button{font-size:14px;font-weight:550;text-align:left;padding:8px 12px;border-radius:18px;background:#ffffff0b}
+.techMuscles button svg{color:var(--lime)}
+.techMuscles>div:last-child{margin-bottom:13px}
+@media(max-width:359px){
+ .atlasHead{gap:7px}.atlasHead .outline{padding-inline:10px;font-size:13px;gap:4px}
+ .atlasTabs button,.atlasFoot button{font-size:13.5px}
+ .keyline{padding:0;gap:4px}.keyline span{gap:4px}.keyline .dot{width:8px;height:8px}
+ .zoneStats b{font-size:12.5px}.zoneStats{gap:7px}.zoneStats b+b{padding-left:7px}
+ .muscleData.panel{padding:11px 9px 14px}
+}
+@media(max-height:736px){.atlasHead{margin-bottom:9px}.zoneStage{margin-top:8px}.keyline{margin:5px 0 10px}.atlasTabs{padding-block:2px}.atlasTabs i{inset-block:2px}}
+@media(prefers-contrast:more){.anatomy g[data-region]{stroke:#030303}.anatomy g[data-region].focused{stroke:#fff}}
+
+@media(max-height:620px){
+ body[data-page=map] main{--mapTop:9px;--mapGap:9px}
+ .atlasHead{margin-bottom:5px}
+ .zoneStage{margin-top:4px}
+ .muscleData.panel{padding-block:7px 10px}
+ .counts{margin-top:7px}
+ .keyline{margin:2px 0 8px}
+ .zoneName{gap:2px;min-height:53px}
+ .zoneStats{margin-top:5px}
+}
+.zoneName strong{hyphens:auto}
+
+@media(orientation:landscape) and (min-width:650px) and (max-height:590px){
+ body[data-page=map] #shell{max-width:920px}
+ body[data-page=map] main{padding-inline:max(16px,var(--left)) max(16px,var(--right))}
+ .atlasOverview{display:grid;grid-template-columns:minmax(0,1fr) minmax(297px,1fr);grid-template-rows:auto 1fr auto;column-gap:18px;align-items:center}
+ .zoneStage{grid-area:1/1/4/2;align-self:stretch;margin:0}
+ .mapToolbar,.keyline,#atlasInfo{grid-column:2}
+ .atlasHead{margin-bottom:6px;gap:7px}
+ .atlasHead h1{font-size:clamp(22px,3.2vw,26px)}
+ .atlasHead .outline{padding-inline:10px;font-size:13px}
+ .atlasTabs button,.atlasFoot button{font-size:14px}
+ .keyline{width:100%;margin:7px 0}
+ .keyline span{font-size:clamp(11px,1.55vw,13px)}
+ .zoneName{min-height:55px}.zoneName strong{font-size:17px}
+ .zoneStats b{font-size:13px}
+ .muscleData.panel{padding-inline:10px}
+ #atlasRelated{max-width:460px;margin-inline:auto}
+}
+@media(max-height:646px){
+ body:has(.resume) .mapToolbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+ body:has(.resume) .atlasHead{display:contents}
+ body:has(.resume) .atlasHead h1{position:absolute;height:1px;width:max-content;max-width:100%;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+ body:has(.resume) .atlasHead .outline{font-size:0;gap:0;grid-area:1/3/2/4;padding:0}
+ body:has(.resume) .atlasHead .outline svg{width:20px;height:20px}
+ body:has(.resume) .atlasTabs{grid-area:1/2/2/3}
+ body:has(.resume) .atlasTabs button{font-size:clamp(11.5px,3.55vw,13.5px)}
+}
+body[data-page=map] main:after{
+ content:"";position:fixed;inset:auto 0 0;margin-inline:auto;max-width:var(--pageW);z-index:6;pointer-events:none;
+ height:calc(var(--dock) + var(--dockB) + var(--returnSpace) + 6px);
+ background:linear-gradient(transparent,#101215bb 11px,#101215de 80%,#101215)
+}
+@media(orientation:landscape) and (min-width:650px) and (max-height:590px){
+ body[data-page=map] main:after{max-width:920px}
+}

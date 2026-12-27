@@ -4,6 +4,7 @@
 
 - **[iPhone 4.1](README-iOS.md)** · устройство проекта, OpenSpec, тесты и сборка. [Установка и перенос данных](README.txt).
 - **Windows** · открой `Forma.cmd` или `index.html`. Инструкция ниже.
+- **[Предпросмотр «Диск»](disc/README.md)** · распакуй проект и открой `disc/index.html`. [Снимок интерфейса](disc/preview.jpg). Журнал хранится отдельно.
 - **[Как предложить изменение](CONTRIBUTING.md)** · рабочие ветки и Pull Request в `master`.
 
 ## Forma для Windows
