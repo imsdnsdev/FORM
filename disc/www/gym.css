@@ -1,0 +1,128 @@
+body[data-page=session] main{padding-block:calc(var(--top) + clamp(9px,2.1dvh,21px)) max(12px,var(--bottom))}
+.gymMain,.restView{display:grid;grid-template-columns:100%;min-height:calc(var(--h) - var(--top) - clamp(9px,2.1dvh,21px) - max(12px,var(--bottom)));row-gap:clamp(7px,1.56dvh,15px);isolation:isolate;align-content:stretch;grid-template-rows:48px 56px auto minmax(138px,1fr) 44px auto 52px auto 48px}
+.gymTop{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;text-align:center}
+.gymTop .square:first-child{justify-self:start}
+.gymTop .square:last-child{justify-self:end}
+.gymTop h1{font-size:18px;letter-spacing:-.03em}
+.gymTop .watch{display:flex;align-items:center;gap:8px;justify-content:center;justify-self:center;min-width:120px}
+.watch svg,.restKeys .primary svg{color:var(--lime);stroke-width:3.75}
+.elapsedWindow,.clockWindow,.numberWindow{display:grid;place-items:center;position:relative;font-size:21px;line-height:1.13;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:0}
+.gymPath{display:flex;flex-direction:column;justify-content:space-around;gap:10px;width:100%;border-radius:14px}
+.pathMarks{display:flex;gap:4px;width:100%;height:5px}
+.pathMarks i{flex:1;background:linear-gradient(90deg,#91ad28 var(--pct),#43484d var(--pct));border-radius:20px}
+.pathMarks i.currentMove{background:var(--grad)}
+.gymPath .overline{color:#c1c7cb;font-size:clamp(10.5px,2.92vw,12px);letter-spacing:.085em}
+.exerciseTitle{text-align:center;text-wrap:balance;font-size:clamp(23px,6.65vw,31px);letter-spacing:-.035em;line-height:1.1}
+.longExercise{font-size:clamp(21px,5.75vw,26px)}
+.phase{container-type:size;contain:size layout}
+.gymPlate{width:218px;width:min(99cqh,88cqw,285px)}
+.gymPlate .aura{inset:-18% -30%;background:radial-gradient(closest-side,#333a41 42%,#262a2e77 74%,transparent)}
+.gymPlate .steel{width:79%}
+.gymPlate .rimBase,.gymPlate .rim{stroke-width:9}
+.gymPlate .hub{background:linear-gradient(140deg,#2c3034,#141619);border:1.5px solid #676f74;box-shadow:0 6px 12px #0005,inset 0 1px 5px #ffffff18;width:45%;min-width:73px;aspect-ratio:1;border-radius:50%;gap:5px}
+.gymPlate strong{font-size:clamp(21px,11.8cqw,30px)}
+.gymPlate .hub small{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(9.8px,5.2cqw,12px);font-weight:600}
+.lastTry{color:var(--sub);font-size:15px;gap:9px;font-weight:500;justify-self:center;padding:0 10px}
+.lastTry svg{stroke-width:2.5}
+.knobs{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;margin:0 -6px;border-radius:28px;background:linear-gradient(152deg,#25292f,#1c2024 75%);box-shadow:inset 0 1px 0 #ffffff0f;border:1px solid #ffffff20;padding:0 2px}
+.knobs::before{content:"";position:absolute;inset:20% auto 20% 50%;background:#ffffff1a;width:1px}
+.knob{display:grid;grid-template-rows:22px 1fr;align-items:center;text-align:center;padding:13px 3px 14px;min-width:0;gap:12px}
+.knob small{font-weight:550;font-size:14.5px;line-height:1.1}
+.knob>div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;min-width:0;width:100%;align-items:center;justify-items:center;gap:0}
+.knob button{display:grid;place-items:center;width:44px;min-width:44px;height:48px;padding:0;background:transparent}
+.knob button:before{content:"";position:absolute;width:39px;height:39px;inset:auto;border-radius:50%;background:var(--glass);box-shadow:var(--shade);z-index:-1;border:1px solid #ffffff30}
+.knob button svg{stroke-width:2.4}
+.numberWindow{width:100%;height:48px;color:var(--text);font-size:var(--counter-size,30px);letter-spacing:-.03em}
+.knobs .numberWindow input{display:block;width:100%;height:48px;min-height:44px;text-align:center;font:inherit;letter-spacing:inherit;padding:0;border:0;border-radius:10px;background:transparent}
+.knobs .numberWindow input:focus{outline:2px solid var(--lime);outline-offset:-1px;background:#0d101599}
+.knobs .numberWindow input[aria-invalid=true]{outline:2px solid #ffa98e}
+.stackDigits .knob>div{grid-template-columns:1fr 1fr;row-gap:2px}
+.stackDigits .numberWindow{grid-row:1;grid-column:1/-1}
+.stackDigits .numberWindow,.stackDigits .numberWindow input{height:36px;min-height:36px}
+.stackDigits .knob{padding:9px 3px;gap:6px}
+.counterStatus{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
+.rollLayer{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;letter-spacing:inherit;font-weight:inherit;line-height:1}
+.digitRail{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;line-height:1;height:1.22em;overflow:hidden;mask-image:linear-gradient(transparent,#000 17%,#000 82%,transparent)}
+.digitRail>span{display:inline-block;flex:none}
+.isRolling>input,.isRolling>strong,.isRolling>#timer{color:transparent!important;-webkit-text-fill-color:transparent!important;caret-color:transparent}
+.tuneRow{margin-inline:-3px;display:grid;grid-template-columns:.87fr 1.07fr;gap:10px;align-items:stretch}
+.tuneRow .adjustStep,.tuneRow label{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:450;background:#2c3035;color:var(--sub);padding-inline:16px 13px;border-radius:28px;gap:7px;position:relative}
+.tuneRow .adjustStep b{color:var(--text);font-size:15px;white-space:nowrap;margin-left:auto}
+.tuneRow .adjustStep svg{stroke-width:2.4}
+.tuneRow label>svg{flex:none}
+.tuneRow label .pickTrigger,.restSetup .pickTrigger{background:transparent;box-shadow:none;border:0;margin:0;padding:0;justify-content:flex-end;position:static;gap:6px;font-size:15px;color:var(--text);font-weight:700}
+.tuneRow .pickTrigger:before,.restSetup .pickTrigger:before{content:"";position:absolute;inset:0;border-radius:26px}
+.gymMain .cta,.restView .cta{min-height:64px;padding:7px 7px 7px 22px}
+.gymMain .cta i,.restView .cta i{width:48px;height:48px}
+.gymFooter{display:flex;justify-content:space-between;align-items:center}
+.gymFooter button{font-size:14.5px;font-weight:550;gap:6px;color:#d9dcdf}
+.gymFooter svg{color:var(--sub)}
+.gymFooter [data-act="tools"]{padding-inline:8px}
+.completed{grid-row:5/8;display:grid;align-content:center;gap:12px;text-align:center}
+.completed h2{font-size:21px}
+.completed .effort{padding:10px 12px;border-radius:20px;background:#ffffff0b}
+.restView{grid-template-rows:48px 44px minmax(181px,1fr) 74px auto 64px 44px;row-gap:clamp(9px,2.22dvh,20px)}
+.savedLine{display:flex;align-items:center;gap:17px;font-size:16px;justify-content:center;justify-self:center}
+.savedLine i{width:23px;height:23px;background:var(--lime);color:var(--ink)}
+.savedLine i svg{stroke-width:2.7}
+.savedLine>svg{color:var(--sub)}.savedLine{gap:12px}.savedLine button{padding-inline:6px;gap:6px;color:var(--sub);font-size:14px}.restView>.effort{justify-content:center;min-height:44px;padding:0;gap:10px}.restView>.effort .pickTrigger{background:#ffffff09;margin:0}
+.restFace{container-type:size;contain:layout size}
+.restFace .aura{position:absolute}
+.restFace>svg{width:278px;width:min(100cqh,93cqw,330px);overflow:visible;position:absolute}
+.restWell{fill:#15181c;stroke:#41464b;stroke-width:1.5}
+.underArc,.runningArc{fill:none;stroke-width:10;stroke-linecap:round;stroke:#3e444a}
+.runningArc{stroke:url(#limeRing);filter:drop-shadow(0 1px 5px #cffa3980);transition:stroke-dashoffset .25s linear}
+.orbitTip{transform-origin:150px 150px;fill:#fff;stroke:var(--lime);stroke-width:3;transition:transform .25s linear}
+.restText{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto 1fr;align-items:center;justify-items:center;gap:clamp(5px,3cqh,15px)}.restText .overline{align-self:end}.restText small{align-self:start}
+.restText .overline{color:var(--sub)}
+.restText .clockWindow{font-size:clamp(36px,min(22cqh,18vw),69px);font-weight:700;letter-spacing:-.044em}
+.restText small{font-size:15px;font-weight:550}
+.restKeys{display:grid;grid-template-columns:minmax(0,1fr) 75px minmax(0,1fr);align-items:center;gap:clamp(12px,5vw,25px);padding-inline:3%}
+.restKeys button{min-height:56px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.restKeys .primary{height:75px;width:75px;padding:0;border-radius:50%}
+.restKeys .primary svg{color:var(--ink)}
+.upNext.panel{margin:0;display:flex;justify-content:space-between;gap:10px;padding:17px 19px;text-align:left;background:var(--glass);box-shadow:var(--shade)}
+.upNext span{display:grid;gap:6px}
+.upNext b{font-size:18px}
+.upNext small{font-size:14px}
+.upNext em{font-size:14px;font-style:normal;color:var(--lime)}
+.restSetup{display:flex;align-items:center;justify-content:center;gap:9px;justify-self:center;position:relative}
+.restSetup .pickTrigger{color:var(--lime)}
+@media(max-height:755px){
+ .gymMain,.restView{row-gap:8px}.knob{padding-block:10px;gap:6px}
+ .restKeys{grid-template-columns:1fr 64px 1fr}.restKeys .primary{width:64px;height:64px}
+ .restKeys button{min-height:51px}
+ .upNext.panel{padding-block:12px}
+}
+@media(max-width:363px){
+ .tuneRow{gap:7px;grid-template-columns:.92fr 1.08fr}.tuneRow .adjustStep,.tuneRow label{gap:4px;padding-inline:11px 9px;font-size:13px}
+ .tuneRow .adjustStep b,.tuneRow label .pickTrigger{font-size:14px}.tuneRow label>svg{width:15px}
+ .gymFooter button{gap:4px;font-size:13.5px}.gymFooter button svg{width:16px}.gymFooter [data-act=tools]{padding-inline:2px}
+}
+@media(max-height:645px){
+ .gymMain{grid-template-rows:44px 48px auto minmax(112px,1fr) 44px auto 48px auto 44px;row-gap:5px}
+ .restView{grid-template-rows:44px 44px minmax(160px,1fr) 63px auto 58px 44px;row-gap:6px}
+ .gymMain .cta,.restView .cta{min-height:58px}.gymMain .cta i,.restView .cta i{width:42px;height:42px}
+ .knob{padding-block:7px;gap:3px}.lastTry{font-size:14px}.restText small{font-size:13px}
+}
+.numberWindow{width:var(--fit,100%);transform:scaleX(var(--ratio,1));transform-origin:center}
+.restFace .restText{z-index:1}
+@media(min-width:380px){.knob{padding-inline:6px}}
+@media(max-height:600px){
+ body[data-page=session] main{padding-block:calc(var(--top) + 6px) max(6px,var(--bottom))}
+ .gymMain,.restView{min-height:calc(var(--h) - var(--top) - 6px - max(6px,var(--bottom)))}
+ .gymMain{grid-template-rows:44px 44px auto minmax(110px,1fr) 44px auto 44px auto 44px}
+ .restKeys .primary{height:60px;width:60px;justify-self:center}
+}
+.restFace,.aura,.restFace>svg,.restText{pointer-events:none}
+.set.labels>span{white-space:nowrap;letter-spacing:-.02em}
+@media(max-width:368px){.set{grid-template-columns:46px minmax(0,1fr) minmax(0,1fr) 44px}}
+@media(max-height:601px){
+ .restView{grid-template-rows:44px 44px minmax(132px,1fr) 64px auto 58px 44px;row-gap:5px}
+ .upNext.panel{padding:9px 14px}
+ .upNext span{gap:4px}
+ .upNext b{font-size:16px}
+ .restText .clockWindow{font-size:clamp(28px,min(22cqh,17vw),59px)}
+ .restText .overline{font-size:10px}
+ .restText small{font-size:12px}
+}

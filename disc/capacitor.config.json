@@ -1,0 +1,15 @@
+{
+  "appId": "app.forma.disc",
+  "appName": "Forma",
+  "webDir": "www",
+  "backgroundColor": "#101215",
+  "ios": { "contentInset": "never" },
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SystemBars": {
+      "initialViewportFitValueHint": "cover",
+      "insetsHandling": "css",
+      "style": "DARK"
+    }
+  }
+}

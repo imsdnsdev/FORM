@@ -1,0 +1,51 @@
+:root{--in:cubic-bezier(.15,.83,.26,1);--out:cubic-bezier(.18,.86,.27,1.15)}
+button,summary,a,details,label.switch,.discs label{transition:filter .21s var(--in),color .19s var(--in),background-color .2s,border-color .2s,box-shadow .24s var(--in);transform-origin:center}
+button:active,button[data-held],summary[data-held],.discs label[data-held]{filter:brightness(.91)}
+@media(hover:hover) and (pointer:fine){
+ :is(button,summary,a):not(:disabled):hover{filter:brightness(1.115)}
+ :is(.exercise,.link,.record button,.choiceItem,.recommend,.agenda,.menuRow,.nav,.adjustStep,.pickTrigger,.gymFooter button,.days button):not([aria-selected=true]):not([aria-current]):not(:disabled):hover{background-color:#ffffff0b}
+ :is(.nav,.link):hover{color:var(--lime)}
+ .cta:hover i svg{translate:2px 0}
+ .plateTap:hover .steel{scale:1.02}
+ .anatomy [data-region]:hover{filter:brightness(1.27)}
+}
+#toast{transition:transform .28s var(--in),opacity .21s}
+.chosenTick{transition:scale .28s var(--out),opacity .15s,background-color .21s}
+.pickArrow,.journal summary>svg,.cta i svg{transition:rotate .25s var(--in),translate .23s var(--in)}
+.dayTrail{position:absolute;inset:2px 6%;border-radius:100px;background:#d9ff4f;pointer-events:none;opacity:0}
+.days [aria-pressed=true].landed:before{animation:land .28s var(--out)}
+@keyframes land{from{transform:scale(.88,.96)}to{transform:scale(1)}}
+.plate .steel{transition:scale .37s var(--in)}
+button[data-held] .steel{scale:.95}
+button[data-held] i svg{scale:.93}
+.switchTrack{transition:background-color .21s,box-shadow .21s}
+.switchTrack i{transition:translate .32s var(--out),background-color .24s}
+.switch:active .switchTrack i{scale:1.11 .96}
+.switch:active .switchTrack{box-shadow:0 0 0 4px #d5ff3c18}
+.switch:has(input:checked) .switchTrack{box-shadow:inset 0 1px 3px #0001,0 0 13px #d5fa4525}
+.silk .reading,.silk .trace{transition:opacity .15s,left .1s}
+.anatomy g[data-region] path{transition:fill .34s var(--in),stroke .25s}
+[data-region].focused{animation:halo .42s var(--in)}
+@keyframes halo{from{filter:brightness(1.65)}to{filter:brightness(1)}}
+.shine:after{animation:sweep .45s var(--in)}
+@keyframes sweep{0%{transform:translateX(-73%)}100%{transform:translateX(88%)}}
+dialog[open]::backdrop{animation:screenIn .22s}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after,dialog[open]::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .switchTrack i{scale:1!important}
+}
+@media(prefers-contrast:more){:root{--sub:#e1e4e6;--muted:#e4e6ed;--line:#85898e}.panel,.list button,.outline,.pickTrigger,dialog,#dock{border-color:#ffffff6c}button:focus-visible{outline-width:3px}}
+@media(prefers-reduced-transparency:reduce){dialog,#dock,.glass,.square,.sticky,.upNext.panel,#choiceSheet{background:#292e34;backdrop-filter:none}}
+.pills button.landingChoice,.musclePicker button.landingChoice{background:none;box-shadow:none;border-color:transparent;z-index:2}
+.choiceLens{position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;background:linear-gradient(145deg,#deff5628,#bfec330f);box-shadow:inset 0 0 0 1px #deff5633,inset 0 1px 2px #efffa713}
+@media(prefers-reduced-motion:no-preference){
+ :where(button.glass,.square,.outline,.nav,.restKeys button,.recommend,.exercise,.menuRow,.choiceItem,.adjustStep,.agenda,.zoneChoice):after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:inherit;background:radial-gradient(ellipse 75px 56px at var(--at-x,50%) var(--at-y,50%),#fff2,transparent);transition:opacity .28s var(--in)}
+ :where(button.glass,.square,.outline,.nav,.restKeys button,.recommend,.exercise,.menuRow,.choiceItem,.adjustStep,.agenda,.zoneChoice)[data-held]:after{opacity:1;transition-duration:.065s}
+ .counts i{animation:scaleLoad .38s var(--in)}
+ @keyframes scaleLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  details::details-content{interpolate-size:allow-keywords;block-size:0;overflow:clip;opacity:0;transition:block-size .33s var(--in),content-visibility .33s allow-discrete,opacity .22s}
+  details[open]::details-content{block-size:auto;opacity:1}
+ }
+}
